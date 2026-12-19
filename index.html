@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Никоҳ валимасига таклиф — دعوة إلى وليمة العرس</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Amiri, Scheherazade New, Cormorant Garamond, Playfair Display, Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF6EF',
+            parchment: '#F4EDE1',
+            cream: '#FCF9F3',
+            taupe: '#C2AF99',
+            taupeDark: '#B09A80',
+            borderTaupe: '#BFA992',
+            antiqueGold: '#9E8254',
+            espresso: '#3F3226',
+            warmBrown: '#6A5847',
+            softTaupe: '#8C7A68',
+          },
+          fontFamily: {
+            arabic: ['"Amiri"', '"Scheherazade New"', 'serif'],
+            display: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+            body: ['"Lora"', '"Cormorant Garamond"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-ivory: #FAF6EF;
+      --bg-parchment: #F4EDE1;
+      --surface-cream: #FCF9F3;
+      --ornament-taupe: #C2AF99;
+      --ornament-deep: #B09A80;
+      --accent-gold: #9E8254;
+      --text-espresso: #3F3226;
+      --text-brown: #6A5847;
+      --text-taupe: #8C7A68;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-ivory);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 50% 10%, #FDFBF7 0%, #FAF6EF 45%, #F2EAE0 100%);
+      color: var(--text-brown);
+      font-family: 'Lora', 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Full-screen drifting peach blossom petals canvas */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Centered printed-stationery suite wrapper */
+    .stationery-suite {
+      position: relative;
+      z-index: 10;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+
+    /* Luxury cream wedding card with double taupe frame */
+    .invite-card {
+      position: relative;
+      background: linear-gradient(180deg, #FCF9F3 0%, #FAF5EC 100%);
+      border: 1px solid rgba(191, 169, 146, 0.72);
+      box-shadow:
+        0 18px 45px rgba(106, 88, 71, 0.08),
+        0 4px 14px rgba(106, 88, 71, 0.05),
+        inset 0 0 0 6px #FCF9F3,
+        inset 0 0 0 7px rgba(194, 175, 153, 0.42);
+      padding: 58px 28px;
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .invite-card {
+        padding: 72px 48px;
+      }
+    }
+
+    /* Reusable 4-corner vintage floral-arabesque SVG flourishes */
+    .corner-ornament {
+      position: absolute;
+      width: 86px;
+      height: 86px;
+      color: #B8A38A;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.92;
+    }
+    @media (min-width: 640px) {
+      .corner-ornament {
+        width: 106px;
+        height: 106px;
+      }
+    }
+    .corner-tl { top: 8px; left: 8px; }
+    .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .corner-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+    /* Delicate connecting border lines between corner flourishes */
+    .inner-frame-line {
+      position: absolute;
+      pointer-events: none;
+      background-color: rgba(191, 169, 146, 0.55);
+      z-index: 1;
+    }
+    .frame-top { top: 18px; left: 96px; right: 96px; height: 1px; }
+    .frame-bottom { bottom: 18px; left: 96px; right: 96px; height: 1px; }
+    .frame-left { left: 18px; top: 96px; bottom: 96px; width: 1px; }
+    .frame-right { right: 18px; top: 96px; bottom: 96px; width: 1px; }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gentle scroll cue bounce */
+    @keyframes scrollPulse {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(7px); opacity: 1; }
+    }
+    .scroll-cue {
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Subtle pulse for highlighted wedding date */
+    @keyframes softGoldGlow {
+      0%, 100% { box-shadow: 0 4px 12px rgba(158, 130, 84, 0.32); }
+      50% { box-shadow: 0 6px 20px rgba(158, 130, 84, 0.52); }
+    }
+    .date-highlight {
+      animation: softGoldGlow 3s ease-in-out infinite;
+    }
+
+    /* Floating beige & gold audio button */
+    .audio-btn {
+      background: rgba(252, 249, 243, 0.92);
+      border: 1px solid #C2AF99;
+      color: #9E8254;
+      box-shadow: 0 8px 24px rgba(106, 88, 71, 0.16);
+      backdrop-filter: blur(6px);
+      transition: all 0.25s ease;
+    }
+    .audio-btn:hover {
+      border-color: #9E8254;
+      background: #FCF9F3;
+      transform: translateY(-1px);
+    }
+    .audio-btn.playing {
+      box-shadow: 0 0 0 4px rgba(158, 130, 84, 0.14), 0 8px 24px rgba(106, 88, 71, 0.18);
+    }
+
+    /* Minimal custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF6EF; }
+    ::-webkit-scrollbar-thumb { background: #C2AF99; border-radius: 10px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-taupe/30 selection:text-espresso">
+
+  <!-- Hidden SVG Sprite for Reusable Vintage Floral-Arabesque Corner Flourish -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="corner-flourish" viewBox="0 0 120 120">
+        <!-- Outer corner square bracket framing -->
+        <path d="M2 108 V6 C2 3.8 3.8 2 6 2 H108" fill="none" stroke="currentColor" stroke-width="1.35" stroke-opacity="0.78"/>
+        <path d="M10 92 V14 C10 11.8 11.8 10 14 10 H92" fill="none" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55"/>
+
+        <!-- Central diagonal floral medallion -->
+        <g transform="translate(26, 26)">
+          <!-- Main leaf petals radiating diagonally -->
+          <path d="M-12 -12 C-2 -18 14 -12 20 0 C12 14 -2 18 -12 12 C-18 2 -18 -2 -12 -12 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.15"/>
+          <path d="M0 0 C6 -16 24 -22 36 -18 C28 -4 14 4 0 0 Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1"/>
+          <path d="M0 0 C-16 6 -22 24 -18 36 C-4 28 4 14 0 0 Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1"/>
+          <!-- Diagonal lotus bud -->
+          <path d="M4 4 C18 6 28 16 32 32 C16 28 6 18 4 4 Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.1"/>
+          <path d="M11 11 L26 26" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.65"/>
+          <!-- Center tiny rosette -->
+          <circle cx="0" cy="0" r="4.2" fill="#FCF9F3" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="0" cy="0" r="1.6" fill="currentColor"/>
+        </g>
+
+        <!-- Upper horizontal arabesque scroll & leaves -->
+        <path d="M52 14 C64 12 72 22 66 28 C60 33 52 26 56 20" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M68 14 C78 10 88 14 96 10 C90 20 80 22 68 14 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="0.9"/>
+        <path d="M38 22 C44 10 58 6 68 10 C56 18 48 24 38 22 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="0.9"/>
+        <circle cx="102" cy="10" r="2.2" fill="currentColor" fill-opacity="0.75"/>
+
+        <!-- Left vertical arabesque scroll & leaves -->
+        <path d="M14 52 C12 64 22 72 28 66 C33 60 26 52 20 56" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M14 68 C10 78 14 88 10 96 C20 90 22 80 14 68 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="0.9"/>
+        <path d="M22 38 C10 44 6 58 10 68 C18 56 24 48 22 38 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="0.9"/>
+        <circle cx="10" cy="102" r="2.2" fill="currentColor" fill-opacity="0.75"/>
+
+        <!-- Inner delicate scalloped arc -->
+        <path d="M14 44 C26 44 44 26 44 14" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2.5 2.5"/>
+        <circle cx="30" cy="30" r="1.4" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Full-Screen Peach Blossom Petals Canvas -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- HTML5 Audio Element for the Exact Quran Recitation (Surah Ar-Rum, 20-21) -->
+  <audio id="bgAudio" loop preload="auto" playsinline>
+    <source src="Мухаммад_аль_Люхайдан_Сура_30_Ар_Рум_20_21.m4a" type="audio/mp4" />
+    <source src="recitation.m4a" type="audio/mp4" />
+    <source src="recitation.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Audio Control (Bottom-Right) -->
+  <div class="fixed bottom-5 right-5 z-30 flex items-center">
+    <!-- Floating Circular Mute / Unmute Audio Button -->
+    <button
+      id="audio-toggle"
+      type="button"
+      aria-label="Тиловатни ёқиш ёки ўчириш"
+      class="audio-btn w-12 h-12 rounded-full flex items-center justify-center active:scale-95"
+    >
+      <!-- Muted icon -->
+      <svg id="icon-muted" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <!-- Playing icon -->
+      <svg id="icon-playing" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Main Printed Wedding Invitation Suite -->
+  <main class="stationery-suite">
+
+    <!-- ==================== SECTION 1: HERO / OPENING ==================== -->
+    <section id="hero" class="invite-card min-h-[86vh] flex flex-col items-center justify-between text-center reveal visible">
+      <!-- 4 Corner Vintage Floral-Arabesque Flourishes -->
+      <svg class="corner-ornament corner-tl"><use href="#corner-flourish"/></svg>
+      <svg class="corner-ornament corner-tr"><use href="#corner-flourish"/></svg>
+      <svg class="corner-ornament corner-bl"><use href="#corner-flourish"/></svg>
+      <svg class="corner-ornament corner-br"><use href="#corner-flourish"/></svg>
+      <span class="inner-frame-line frame-top"></span>
+      <span class="inner-frame-line frame-bottom"></span>
+      <span class="inner-frame-line frame-left"></span>
+      <span class="inner-frame-line frame-right"></span>
+
+      <div class="relative z-10 w-full pt-4">
+        <p dir="rtl" class="font-arabic text-[32px] sm:text-[38px] text-antiqueGold leading-[1.85] tracking-normal">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </p>
+        <p dir="rtl" class="font-arabic text-base sm:text-lg text-warmBrown/95 leading-[1.9] max-w-sm mx-auto mt-3">
+          الحمد لله رب العالمين، والصلاة والسلام على نبينا محمد وعلى آله وصحبه أجمعين.
+        </p>
+      </div>
+
+      <!-- Center Main Heading -->
+      <div class="relative z-10 my-10">
+        <!-- Subtle Ornamental Horizontal Divider -->
+        <div class="flex items-center justify-center gap-3 mb-7">
+          <span class="h-px w-14 sm:w-20 bg-gradient-to-r from-transparent to-taupeDark/70"></span>
+          <svg class="w-5 h-5 text-antiqueGold/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="currentColor" fill-opacity="0.18"/>
+            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+          </svg>
+          <span class="h-px w-14 sm:w-20 bg-gradient-to-l from-transparent to-taupeDark/70"></span>
+        </div>
+
+        <p dir="rtl" class="font-arabic text-2xl sm:text-[26px] text-antiqueGold mb-2">
+          دعوة إلى وليمة العرس
+        </p>
+
+        <h1 class="font-display text-[38px] sm:text-[46px] font-medium text-espresso leading-[1.18] tracking-wide">
+          Никоҳ валимасига<br/>таклиф
+        </h1>
+
+        <div class="flex items-center justify-center gap-3 mt-7">
+          <span class="h-px w-10 bg-taupe/70"></span>
+          <span class="w-1.5 h-1.5 rotate-45 bg-antiqueGold/75"></span>
+          <span class="h-px w-10 bg-taupe/70"></span>
+        </div>
+      </div>
+
+      <!-- Gentle Scroll-Down Cue -->
+      <a href="#ayah" class="relative z-10 inline-flex flex-col items-center gap-2 text-softTaupe hover:text-antiqueGold transition-colors pb-2">
+        <span class="font-body text-[11px] uppercase tracking-[0.26em]">Пастга суринг</span>
+        <svg class="w-5 h-5 scroll-cue text-antiqueGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ==================== SECTION 2: QURANIC VERSE ==================== -->
+    <section id="ayah" class="invite-card text-center reveal">
+      <svg class="corner-ornament corner-tl"><use href="#corner-flourish"/></svg>
+      <svg class="corner-ornament corner-tr"><use href="#corner-flourish"/></svg>
+      <svg class="corner-ornament corner-bl"><use href="#corner-flourish"/></svg>
+      <svg class="corner-ornament corner-br"><use href="#corner-flourish"/></svg>
+      <span class="inner-frame-line frame-top"></span>
+      <span class="inner-frame-line frame-bottom"></span>
+      <span class="inner-frame-line frame-left"></span>
+      <span class="inner-frame-line frame-right"></span>
+
+      <div class="relative z-10 py-3">
+        <p dir="rtl" class="font-arabic text-xl text-softTaupe mb-5">قال الله تعالى:</p>
+
+        <p dir="rtl" class="font-arabic text-[24px] sm:text-[28px] text-espresso leading-[2.25] px-1">
+          ﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ﴾
+        </p>
+
+        <div class="flex items-center justify-center gap-3 mt-7 mb-3">
+          <span class="h-px w-12 bg-taupe/70"></span>
+          <span class="w-1.5 h-1.5 rotate-45 bg-antiqueGold/80"></span>
+          <span class="h-px w-12 bg-taupe/70"></span>
+        </div>
+
+        <p dir="rtl" class="font-arabic text-lg text-antiqueGold tracking-wide">
+          سورة الروم: ٢١
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: FORMAL INVITATION & FAMILIES ==================== -->
+    <section id="invitation" class="invite-card text-center reveal">
+      <svg class="corner-ornament corner-tl"><use href="#corner-flourish"/></svg>
+      <svg class="corner-ornament corner-tr"><use href="#corner-flourish"/></svg>
+      <svg class="corner-ornament corner-bl"><use href="#corner-flourish"/></svg>
+      <svg class="corner-ornament corner-br"><use href="#corner-flourish"/></svg>
+      <span class="inner-frame-line frame-top"></span>
+      <span class="inner-frame-line frame-bottom"></span>
+      <span class="inner-frame-line frame-left"></span>
+      <span class="inner-frame-line frame-right"></span>
+
+      <div class="relative z-10 py-2">
+        <p dir="rtl" class="font-arabic text-2xl text-antiqueGold mb-2">بفضل الله ومنته</p>
+        <p class="font-display italic text-2xl text-warmBrown mb-7">
+          Аллоҳнинг фазли ва миннати ила,
+        </p>
+
+        <!-- Highlighted Names / Families -->
+        <div class="max-w-md mx-auto">
+          <p class="font-display text-[26px] sm:text-[30px] font-semibold text-espresso leading-[1.35]">
+            Зариф ўғли Мустофа
+          </p>
+
+          <div class="flex items-center justify-center gap-3 my-3">
+            <span class="h-px w-12 sm:w-16 bg-gradient-to-r from-transparent to-antiqueGold/65"></span>
+            <span class="font-display italic text-xl sm:text-2xl text-antiqueGold px-1">ва</span>
+            <span class="h-px w-12 sm:w-16 bg-gradient-to-l from-transparent to-antiqueGold/65"></span>
+          </div>
+
+          <p class="font-display text-[26px] sm:text-[30px] font-semibold text-espresso leading-[1.35]">
+            Абдулаҳад ўғли Абдуссомаднинг қизининг
+          </p>
+
+          <p class="font-display italic text-xl sm:text-[22px] text-warmBrown mt-3">
+            никоҳлари муносабати билан
+          </p>
+        </div>
+
+        <p class="font-body text-base sm:text-[17px] text-warmBrown mt-6 leading-relaxed">
+          Сизларни никоҳ валимамизга таклиф этамиз.
+        </p>
+
+        <!-- Ornamental Divider -->
+        <div class="flex items-center justify-center gap-3 my-8">
+          <span class="h-px w-14 bg-gradient-to-r from-transparent to-taupeDark/70"></span>
+          <svg class="w-4 h-4 text-antiqueGold/85" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="7" y="7" width="10" height="10" />
+            <rect x="7" y="7" width="10" height="10" transform="rotate(45 12 12)" />
+          </svg>
+          <span class="h-px w-14 bg-gradient-to-l from-transparent to-taupeDark/70"></span>
+        </div>
+
+        <p dir="rtl" class="font-arabic text-2xl text-antiqueGold mb-1.5">حضوركم يسعدنا</p>
+        <p class="font-display italic text-xl text-warmBrown">
+          Сизнинг ташрифингиз биз учун қувончдир.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: DATE, CALENDAR & DETAILS ==================== -->
+    <section id="details" class="invite-card text-center reveal">
+      <svg class="corner-ornament corner-tl"><use href="#corner-flourish"/></svg>
+      <svg class="corner-ornament corner-tr"><use href="#corner-flourish"/></svg>
+      <svg class="corner-ornament corner-bl"><use href="#corner-flourish"/></svg>
+      <svg class="corner-ornament corner-br"><use href="#corner-flourish"/></svg>
+      <span class="inner-frame-line frame-top"></span>
+      <span class="inner-frame-line frame-bottom"></span>
+      <span class="inner-frame-line frame-left"></span>
+      <span class="inner-frame-line frame-right"></span>
+
+      <div class="relative z-10">
+        <!-- Event Details List -->
+        <div class="space-y-3 mb-8 text-espresso">
+          <p class="font-display text-2xl sm:text-[26px] font-medium">
+            <span class="text-softTaupe font-normal">Кун:</span> 22-Ражаб (1-январь), жума куни
+          </p>
+          <p class="font-display text-2xl sm:text-[26px] font-medium">
+            <span class="text-softTaupe font-normal">Вақт:</span> 12:00
+          </p>
+        </div>
+
+        <!-- Ornamental Divider -->
+        <div class="flex items-center justify-center gap-3 mb-7">
+          <span class="h-px w-12 bg-taupe/70"></span>
+          <span class="w-1.5 h-1.5 rotate-45 bg-antiqueGold/80"></span>
+          <span class="h-px w-12 bg-taupe/70"></span>
+        </div>
+
+        <!-- Elegant Beige-Framed Calendar: January 2027 -->
+        <div class="rounded-xl border border-taupe/70 bg-ivory/80 px-4 py-6 sm:px-6 max-w-xs mx-auto shadow-sm">
+          <h2 class="font-display text-2xl font-semibold text-espresso tracking-wide pb-3 mb-4 border-b border-taupe/45">
+            Январь 2027
+          </h2>
+
+          <!-- Weekday Headers (Ду, Се, Чо, Па, Жу, Ша, Як) -->
+          <div class="grid grid-cols-7 gap-1 text-[12px] font-body font-medium text-softTaupe mb-3">
+            <span>Ду</span>
+            <span>Се</span>
+            <span>Чо</span>
+            <span>Па</span>
+            <span class="text-antiqueGold font-semibold">Жу</span>
+            <span>Ша</span>
+            <span>Як</span>
+          </div>
+
+          <!-- Days Grid: January 1, 2027 is Friday (Column 5) -->
+          <div class="grid grid-cols-7 gap-y-2 gap-x-1 text-sm font-body text-warmBrown items-center justify-items-center">
+            <span></span><span></span><span></span><span></span>
+            <span class="w-8 h-8 rounded-full bg-antiqueGold text-cream font-semibold flex items-center justify-center date-highlight">1</span>
+            <span class="w-8 h-8 flex items-center justify-center">2</span>
+            <span class="w-8 h-8 flex items-center justify-center">3</span>
+
+            <span class="w-8 h-8 flex items-center justify-center">4</span>
+            <span class="w-8 h-8 flex items-center justify-center">5</span>
+            <span class="w-8 h-8 flex items-center justify-center">6</span>
+            <span class="w-8 h-8 flex items-center justify-center">7</span>
+            <span class="w-8 h-8 flex items-center justify-center">8</span>
+            <span class="w-8 h-8 flex items-center justify-center">9</span>
+            <span class="w-8 h-8 flex items-center justify-center">10</span>
+
+            <span class="w-8 h-8 flex items-center justify-center">11</span>
+            <span class="w-8 h-8 flex items-center justify-center">12</span>
+            <span class="w-8 h-8 flex items-center justify-center">13</span>
+            <span class="w-8 h-8 flex items-center justify-center">14</span>
+            <span class="w-8 h-8 flex items-center justify-center">15</span>
+            <span class="w-8 h-8 flex items-center justify-center">16</span>
+            <span class="w-8 h-8 flex items-center justify-center">17</span>
+
+            <span class="w-8 h-8 flex items-center justify-center">18</span>
+            <span class="w-8 h-8 flex items-center justify-center">19</span>
+            <span class="w-8 h-8 flex items-center justify-center">20</span>
+            <span class="w-8 h-8 flex items-center justify-center">21</span>
+            <span class="w-8 h-8 flex items-center justify-center">22</span>
+            <span class="w-8 h-8 flex items-center justify-center">23</span>
+            <span class="w-8 h-8 flex items-center justify-center">24</span>
+
+            <span class="w-8 h-8 flex items-center justify-center">25</span>
+            <span class="w-8 h-8 flex items-center justify-center">26</span>
+            <span class="w-8 h-8 flex items-center justify-center">27</span>
+            <span class="w-8 h-8 flex items-center justify-center">28</span>
+            <span class="w-8 h-8 flex items-center justify-center">29</span>
+            <span class="w-8 h-8 flex items-center justify-center">30</span>
+            <span class="w-8 h-8 flex items-center justify-center">31</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: COUNTDOWN & CLOSING BLESSING ==================== -->
+    <section id="countdown" class="invite-card text-center reveal mb-0">
+      <svg class="corner-ornament corner-tl"><use href="#corner-flourish"/></svg>
+      <svg class="corner-ornament corner-tr"><use href="#corner-flourish"/></svg>
+      <svg class="corner-ornament corner-bl"><use href="#corner-flourish"/></svg>
+      <svg class="corner-ornament corner-br"><use href="#corner-flourish"/></svg>
+      <span class="inner-frame-line frame-top"></span>
+      <span class="inner-frame-line frame-bottom"></span>
+      <span class="inner-frame-line frame-left"></span>
+      <span class="inner-frame-line frame-right"></span>
+
+      <div class="relative z-10 py-2">
+        <p class="font-body text-xs uppercase tracking-[0.26em] text-softTaupe mb-6">Тўйгача қолган вақт</p>
+
+        <!-- Minimalist Beige & Gold Countdown Tiles -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-sm mx-auto mb-10">
+          <div class="rounded-xl border border-taupe/75 bg-ivory/90 py-4 px-2 shadow-sm">
+            <div id="cd-days" class="font-display text-4xl font-semibold text-espresso tabular-nums">00</div>
+            <div class="font-body text-[11px] uppercase tracking-[0.2em] text-softTaupe mt-1">Кун</div>
+          </div>
+          <div class="rounded-xl border border-taupe/75 bg-ivory/90 py-4 px-2 shadow-sm">
+            <div id="cd-hours" class="font-display text-4xl font-semibold text-espresso tabular-nums">00</div>
+            <div class="font-body text-[11px] uppercase tracking-[0.2em] text-softTaupe mt-1">Соат</div>
+          </div>
+          <div class="rounded-xl border border-taupe/75 bg-ivory/90 py-4 px-2 shadow-sm">
+            <div id="cd-minutes" class="font-display text-4xl font-semibold text-espresso tabular-nums">00</div>
+            <div class="font-body text-[11px] uppercase tracking-[0.2em] text-softTaupe mt-1">Дақиқа</div>
+          </div>
+          <div class="rounded-xl border border-taupe/75 bg-ivory/90 py-4 px-2 shadow-sm">
+            <div id="cd-seconds" class="font-display text-4xl font-semibold text-espresso tabular-nums">00</div>
+            <div class="font-body text-[11px] uppercase tracking-[0.2em] text-softTaupe mt-1">Сония</div>
+          </div>
+        </div>
+
+        <!-- Ornamental Divider -->
+        <div class="flex items-center justify-center gap-3 mb-8">
+          <span class="h-px w-16 bg-gradient-to-r from-transparent to-taupeDark/70"></span>
+          <svg class="w-4 h-4 text-antiqueGold/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="currentColor" fill-opacity="0.22"/>
+          </svg>
+          <span class="h-px w-16 bg-gradient-to-l from-transparent to-taupeDark/70"></span>
+        </div>
+
+        <!-- Location Placeholder -->
+        <div class="mb-8">
+          <p class="font-display text-2xl sm:text-[26px] font-medium text-espresso">
+            <span class="text-softTaupe font-normal">Манзил:</span>
+            <span class="inline-block w-40 border-b border-taupeDark/60 align-middle ml-2"></span>
+          </p>
+        </div>
+
+        <!-- Final Closing Blessing -->
+        <p dir="rtl" class="font-arabic text-[34px] text-antiqueGold mb-2">
+          بارك الله فيكم
+        </p>
+        <p class="font-display italic text-2xl text-espresso">
+          Аллоҳ сизларга барака ато этсин.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= 1. PEACH BLOSSOM PETALS IN SPRING BREEZE ================= */
+      const canvas = document.getElementById('petals-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let petals = [];
+      const PETAL_COUNT = 34;
+
+      const PETAL_COLORS = [
+        '#F7CBD1', // soft blush pink
+        '#F2B5BE', // pale rose
+        '#FCE4DF', // warm peach-cream
+        '#FDF2EF', // ivory-pink
+      ];
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createPetal(initial) {
+        const size = Math.random() * 8 + 7; // delicate organic petal size
+        return {
+          x: Math.random() * (width + 160) - 80,
+          y: initial ? Math.random() * height : -size * 2.5,
+          size: size,
+          color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
+          opacity: Math.random() * 0.35 + 0.55,
+          fallSpeed: Math.random() * 0.75 + 0.45,
+          windDrift: Math.random() * 0.65 + 0.25,
+          swayAngle: Math.random() * Math.PI * 2,
+          swaySpeed: Math.random() * 0.016 + 0.008,
+          rotation: Math.random() * Math.PI * 2,
+          rotationSpeed: (Math.random() - 0.5) * 0.025,
+          tilt: Math.random() * Math.PI * 2,
+          tiltSpeed: Math.random() * 0.032 + 0.015,
+        };
+      }
+
+      function initPetals() {
+        resizeCanvas();
+        petals = [];
+        for (let i = 0; i < PETAL_COUNT; i++) {
+          petals.push(createPetal(true));
+        }
+      }
+
+      function drawPeachPetal(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        // Simulate 3D fluttering/tumbling in the breeze
+        const scaleX = 0.45 + 0.55 * Math.abs(Math.sin(p.tilt));
+        const scaleY = 0.7 + 0.3 * Math.cos(p.tilt * 0.7);
+        ctx.scale(scaleX, scaleY);
+        ctx.globalAlpha = p.opacity;
+
+        const s = p.size;
+        ctx.beginPath();
+        // Organic curved peach blossom petal with subtle notched tip
+        ctx.moveTo(0, s * 0.9);
+        ctx.bezierCurveTo(s * 0.95, s * 0.55, s * 0.9, -s * 0.55, s * 0.24, -s * 0.85);
+        ctx.quadraticCurveTo(0, -s * 0.62, -s * 0.24, -s * 0.85);
+        ctx.bezierCurveTo(-s * 0.9, -s * 0.55, -s * 0.95, s * 0.55, 0, s * 0.9);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, -s, 0, s);
+        grad.addColorStop(0, '#FFF8F6');
+        grad.addColorStop(0.55, p.color);
+        grad.addColorStop(1, '#EBA4B0');
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      let breezeTime = 0;
+      function animatePetals() {
+        ctx.clearRect(0, 0, width, height);
+        breezeTime += 0.008;
+        const globalGust = Math.sin(breezeTime) * 0.45 + 0.2;
+
+        for (let i = 0; i < petals.length; i++) {
+          const p = petals[i];
+          p.swayAngle += p.swaySpeed;
+          p.rotation += p.rotationSpeed;
+          p.tilt += p.tiltSpeed;
+
+          p.x += p.windDrift + Math.sin(p.swayAngle) * 0.75 + globalGust;
+          p.y += p.fallSpeed;
+
+          if (p.y > height + 30 || p.x > width + 100) {
+            petals[i] = createPetal(false);
+            if (p.x > width + 100) {
+              petals[i].x = -20;
+              petals[i].y = Math.random() * height * 0.65;
+            }
+          }
+          drawPeachPetal(p);
+        }
+        requestAnimationFrame(animatePetals);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      initPetals();
+      animatePetals();
+
+      /* ================= 2. SCROLL REVEAL (INTERSECTION OBSERVER) ================= */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      /* ================= 3. COUNTDOWN TIMER (UTC+5 / TASHKENT) ================= */
+      const targetTime = new Date('2027-01-01T12:00:00+05:00').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMinutes = document.getElementById('cd-minutes');
+      const cdSeconds = document.getElementById('cd-seconds');
+
+      function pad(n) {
+        return String(Math.max(0, n)).padStart(2, '0');
+      }
+
+      function updateCountdown() {
+        let diff = targetTime - Date.now();
+        if (diff <= 0) {
+          cdDays.textContent = '00';
+          cdHours.textContent = '00';
+          cdMinutes.textContent = '00';
+          cdSeconds.textContent = '00';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff %= 1000 * 60 * 60 * 24;
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        diff %= 1000 * 60 * 60;
+        const minutes = Math.floor(diff / (1000 * 60));
+        diff %= 1000 * 60;
+        const seconds = Math.floor(diff / 1000);
+
+        cdDays.textContent = pad(days);
+        cdHours.textContent = pad(hours);
+        cdMinutes.textContent = pad(minutes);
+        cdSeconds.textContent = pad(seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ================= 4. HTML5 AUDIO PLAYER (SURAH AR-RUM 20-21) ================= */
+      const bgAudio = document.getElementById('bgAudio');
+      const audioBtn = document.getElementById('audio-toggle');
+      const iconMuted = document.getElementById('icon-muted');
+      const iconPlaying = document.getElementById('icon-playing');
+
+      let userPaused = false;
+
+      function updateAudioUI(playing) {
+        if (playing) {
+          audioBtn.classList.add('playing');
+          iconMuted.classList.add('hidden');
+          iconPlaying.classList.remove('hidden');
+        } else {
+          audioBtn.classList.remove('playing');
+          iconPlaying.classList.add('hidden');
+          iconMuted.classList.remove('hidden');
+        }
+      }
+
+      function playRecitation() {
+        bgAudio.muted = false;
+        bgAudio.volume = 1;
+        const playPromise = bgAudio.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              updateAudioUI(true);
+            })
+            .catch(() => {
+              // Autoplay blocked or file not found yet; keep UI in paused state
+              updateAudioUI(false);
+            });
+        }
+      }
+
+      function pauseRecitation() {
+        bgAudio.pause();
+        updateAudioUI(false);
+      }
+
+      // Sync UI with native audio events
+      bgAudio.addEventListener('play', () => updateAudioUI(true));
+      bgAudio.addEventListener('pause', () => updateAudioUI(false));
+      bgAudio.addEventListener('ended', () => updateAudioUI(false));
+      bgAudio.addEventListener('error', () => updateAudioUI(false));
+
+      // Toggle play/pause on main floating button
+      audioBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (bgAudio.paused) {
+          userPaused = false;
+          playRecitation();
+        } else {
+          userPaused = true;
+          pauseRecitation();
+        }
+      });
+
+      // Attempt autoplay on page load
+      window.addEventListener('load', () => {
+        playRecitation();
+      });
+
+      // Auto-play on very first user gesture if browser blocked autoplay
+      const unlockEvents = ['click', 'touchstart', 'keydown', 'scroll'];
+      function onFirstGesture(e) {
+        if (userPaused) return;
+        if (
+          e.target &&
+          typeof e.target.closest === 'function' &&
+          e.target.closest('#audio-toggle')
+        ) {
+          return;
+        }
+        if (bgAudio.paused) {
+          playRecitation();
+        }
+        if (!bgAudio.paused) {
+          unlockEvents.forEach((evt) => window.removeEventListener(evt, onFirstGesture));
+        }
+      }
+      unlockEvents.forEach((evt) => window.addEventListener(evt, onFirstGesture, { passive: true }));
+    })();
+  </script>
+</body>
+</html>
